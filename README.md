@@ -61,16 +61,25 @@ html_content = f"""<!DOCTYPE html>
 </html>"""
 
 class MyHandler(http.server.BaseHTTPRequestHandler):
+
     def do_GET(self):
+    
         self.send_response(200)
+        
         self.send_header("Content-type", "text/html")
+        
         self.end_headers()
+        
         self.wfile.write(html_content.encode("utf-8"))
 
 with socketserver.TCPServer(("", PORT), MyHandler) as server:
+
     print("Server started at http://localhost:8000")
+    
     print("Operating System:", platform.system())
+    
     print("Computer Name:", socket.gethostname())
+    
     server.serve_forever()
 '''
 
